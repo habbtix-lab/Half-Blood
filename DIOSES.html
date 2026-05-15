@@ -1,0 +1,895 @@
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <title>DIOSES</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif, sans-serif;
+            margin: 20px;
+            background-color: #ebe4d4;
+            background-size: cover;
+        }
+        h1 {
+            font-family : 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; font-weight: 500;
+            font-size: 8vw;
+            color: #652424;
+            background-image: url('https://t4.ftcdn.net/jpg/00/77/67/93/360_F_77679307_RY3sOeGKfvA7wjuv48MKlbDoPVyiihBz.jpg');
+            background-size: 10.5vw; 
+        }
+        h2 {
+            font-family : 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; font-weight: 550;
+            font-size: 6vw;
+            color: #652424;
+        }
+        h4 {
+            font-family : 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; font-weight: 550;
+            font-size: 4vw;
+            color: #652424;
+        }
+        h5 {
+            font-family : 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; font-weight: 700;
+            font-size: 2vw;
+            color: #860151;
+        }
+                h6 {
+            font-family : 'Cinzel', serif; text-transform: uppercase; letter-spacing: 3px; font-weight: 500;
+            font-size: 7vw;
+            color: #652424;
+            background-image: url('https://t4.ftcdn.net/jpg/00/77/67/93/360_F_77679307_RY3sOeGKfvA7wjuv48MKlbDoPVyiihBz.jpg');
+            background-size: 9vw; 
+        }
+        p {
+            font-size: 18px;
+            color: #eaeccc;
+        }
+        .bodybackground {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Asegura que el fondo esté detrás del contenido */
+        }
+/* Este contenedor ocupa todo el ancho y centra a su hijo */
+.pantalla-completa {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente si quieres */
+  width: 45%;
+  padding: 0% 25%;
+}
+
+/* Esta es la 'ventana' por la que pasan las imágenes */
+.ventana-scroll {
+  display: flex;
+  gap: 0.5vw;               /* Espacio entre las imágenes */
+  max-width: 60vw;          /* El ancho de tu 'ventana' centrada */
+  overflow-x: auto;        /* Habilita el scroll horizontal */
+  padding: 10vw;
+  background: none; /* Sin fondo para que se vea el fondo de la página */
+  border-radius: 0vw;
+  scroll-behavior: smooth; /* Para que el scroll sea suave */
+}
+
+/* Personalización del modelo del scroll (como vimos antes) */
+.ventana-scroll::-webkit-scrollbar {
+  height: 1vw;
+}
+
+.ventana-scroll::-webkit-scrollbar-thumb {
+  background-color: #4c0b0b;     /* Color del scroll */
+  background-size: cover;
+  background-position: center;
+  border-radius: 1vw;
+}
+
+.foto-preview {
+    width: 60%;
+    height: 60%;
+    cursor: pointer;
+    transition: transform 0.3s;
+    margin: 2vw;
+  }
+  .foto-preview:hover { transform: scale(2); }
+
+  /* La "Nueva Página" (Capa oculta) */
+  .pagina-detalle {
+    display: none; /* Inicia oculta */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ebe4d4; /* Parece una página nueva */
+    z-index: 2000;
+    padding: 40px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Permite scroll si hay mucha info */
+  }
+
+  .boton-volver {
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+    </style>
+</head>
+<body>
+<div id="home">
+    <center><h1>HALF-BLOOD</h1></center>
+        <center><h2>DEIDADES SELECCIONABLES</h2></center>
+<div class="pantalla-completa">
+    <div class="ventana-scroll">
+     <img src="https://media.discordapp.net/attachments/1501239932650520778/1502054607470334083/ChatGPT_Image_7_may_2026_10_23_11_a.m..png?ex=69fe50dd&is=69fcff5d&hm=32bfe91b59f5bb8b51092ed0efc384f717987a43ad46a515081bbbd67b1466d1&=&format=webp&quality=lossless&width=870&height=1087" class="foto-preview" onclick="mostrarDetalleAfro()"></img>
+       <img src="https://media.discordapp.net/attachments/1501239932650520778/1502054607017480353/ChatGPT_Image_7_may_2026_10_24_15_a.m..png?ex=69fe50dd&is=69fcff5d&hm=8e141be42a9ad553fb0aad636e1aaec2947d5643b0023daf590bfb6d376085b3&=&format=webp&quality=lossless&width=870&height=1087"class="foto-preview" onclick="mostrarDetalleAres()"></img>
+  <img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503691011505917962/ChatGPT_Image_12_may_2026_03_29_01_a.m..png?ex=6a0444e2&is=6a02f362&hm=f895bd8d19b3ce0fc8ed1c6f60d04bc0369e881845ac2582de2de220d4f16a7b&"class="foto-preview" onclick="mostrarDetalleAtenea()"></img>
+  <img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503802698581938340/ChatGPT_Image_12_may_2026_10_53_17_a.m..png?ex=6a04ace6&is=6a035b66&hm=24c719298e220f20d6dc79fe051871a2f18c7f81c861b28e3302b65abf7af004&"class="foto-preview" onclick="mostrarDetalleApolo()"></img>
+  <img src="https://media.discordapp.net/attachments/1501239932650520778/1502054606610497746/ChatGPT_Image_7_may_2026_10_24_20_a.m..png?ex=69fe50dd&is=69fcff5d&hm=269d872d462d19bfeb510d3b05342b746dcac0e0002fe07372918f40976da4dc&=&format=webp&quality=lossless&width=870&height=1087"class="foto-preview" onclick="mostrarDetalleDemeter()"></img>
+  <img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503808630456188989/ChatGPT_Image_10_may_2026_06_32_28_p.m..png?ex=6a04b26c&is=6a0360ec&hm=db77123dd21b9f1c0c14d092abc45a9da51eedc2b86ef50cb3dbdc89eb56bf9f&"class="foto-preview" onclick="mostrarDetalleDioniso()"></img>
+  <img src="https://media.discordapp.net/attachments/1503189396159991809/1503576926990762054/ChatGPT_Image_11_may_2026_07_55_45_p.m..png?ex=6a03daa2&is=6a028922&hm=33dc4f8a2bb92226d554378cea8a14ecd847c38ab758ff41ef27f400ecb73f2b&=&format=webp&quality=lossless&width=1003&height=1254"class="foto-preview" onclick="mostrarDetalleHefesto()"></img>
+  <img src="https://media.discordapp.net/attachments/1501239932650520778/1502054608585883828/ChatGPT_Image_7_may_2026_10_17_50_a.m..png?ex=69fe50dd&is=69fcff5d&hm=89a16eb02ed65a84d90925e63fa58e24f75868e32abeccd964edf44960fd899e&=&format=webp&quality=lossless&width=870&height=1087"class="foto-preview" onclick="mostrarDetalleHermes()"></img>
+  </div>
+</div>
+<div> <center><h2>DEIDADES NO SELECCIONABLES</h2></center>
+<div class="pantalla-completa">
+    <div class="ventana-scroll">
+      <img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503686503266652231/ChatGPT_Image_12_may_2026_03_12_33_a.m..png?ex=6a0440af&is=6a02ef2f&hm=41a1b810869274d54f4719a1124c11157f9f4b9068e862e5eeb505f7b55127c7&" class="foto-preview" onclick="mostrarDetalleZeus()"></img>
+      <img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503687432044941312/ChatGPT_Image_10_may_2026_06_32_05_p.m..png?ex=6a04418c&is=6a02f00c&hm=5d95f684f6bd5d40de8960fcfd8e7c90c09cd9157d1a92a6932f7435d1662879&" class="foto-preview" onclick="mostrarDetallePoseidon()"></img>
+      <img src="https://media.discordapp.net/attachments/1503189396159991809/1503193602312900751/ChatGPT_Image_10_may_2026_06_32_12_p.m..png?ex=6a03c722&is=6a0275a2&hm=d391b5304dfbf2565f5db97d20688191e01db3bcaac28f682ed9ee88840c3153&=&format=webp&quality=lossless&width=724&height=1087" class="foto-preview" onclick="mostrarDetalleHades()"></img>
+</div>
+</div>
+
+</div>
+    </div>
+<div id="detalle-afrodita" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192065494876311/ChatGPT_Image_10_may_2026_06_27_24_p.m..png?ex=6a031cf4&is=6a01cb74&hm=a73bc54b390b6ee8249558619c71e141f3ee8944bd92ce226bff43e3bad8da39&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center><h6>Ramificación</h6>
+ <h4>Encantador</h4>
+
+  <h3>(Manipulación emocional) Encantos</h3>
+
+  <b>Bonificador permanente:</b> +2 en dado a todos los roleos de persuasión. (Solo en eventos)<br>
+<b>Duración:</b> Siempre que se esté en escena.<br>
+  <b>Efecto narrativo:</b> NPCs son un 50% más propensos a aceptar solicitudes razonables.
+Enemigos pueden dudar antes de atacarte (“¿Realmente quiero lastimar a alguien tan encantador?”).<br>
+
+<h3>Coquetería Estratégica</h3>
+
+<b>Activación:</b> 1 acción (contacto visual + gesto romántico).<br>
+<b>Efecto:</b>
+El objetivo queda enamorado de ti o alguien que elijas por 4 turnos.<br>
+<b>En combate:</b>
+El objetivo no puede atacar a su “amado” u aliados del mismo.
+Debe hacer una tirada de D20 (Superar el CA del objetivo) para resistirse por un turno.<br>
+<b>Fuera de combate:</b> Obtienes ventaja en pruebas sociales contra él/ella.<br>
+<b>Limitaciones:</b>
+No funciona en seres sin emociones (muertos vivientes, robots).
+El efecto se rompe si el “amado” lo lastima físicamente.<br>
+
+<h3>Aura Fascinante</h3>
+
+<b>Efecto pasivo:</b> Todos los seres emocionales en 7 cuadros tienen desventaja en ataques contra ti (primero deben superar CA del usuario). <br>
+<b>Duración:</b> Siempre que se esté en escena. (Fuera de combate funciona por 5 minutos)<br>
+<b>Activación/Desactivación:</b> Requiere concentración (como un hechizo).<br>
+<b>Limitación:</b> No afecta a quienes ya te odian profundamente.<br>
+
+<h5>Habilidad única: “Beso del Caos”</h5>
+
+<b>Alcance:</b> Toque (un beso, un roce de labios en el aire, un soplo cargado de magia).<br>
+<b>El enemigo queda confundido por 1 turno:</b> Acción aleatoria (Se tira D20, cada efecto tiene su cantidad establecidad).<br>
+<b>Acciones:</b><br>
+Ataca a un aliado. (1-3)<br>
+Se queda paralizado. (4-6)<br>
+Grita incoherencias. (7-10)<br>
+Intenta abrazar a alguien. (11-14)<br>
+Cae por mareo. (15-17)<br>
+Repite su última acción pasiva.(18-20)<br>
+<b>Resistencia:</b> Superar CA del usuario para negar el efecto.<br>
+<b>Usos:</b> 1 vez por combate.<br>
+
+<h4>Ilusionista (Glamour/engaños)</h4>
+
+<b>(Crea ilusiones menores)<br></b>
+<b>Alcance:</b> Ilusiones en un radio de 3 cuadros (sonido incluido).<br>
+<b>Efectos posibles:</b><br>
+Espejismos: Puertas falsas, copias de ti mismo, objetos brillantes.<br>
+Sonidos: Pasos, risas, susurros (no voces claras).<br>
+<b>Duración:</b> 5 minutos o hasta que alguien las toque.<br>
+<b>Limitaciones:</b>
+No pueden causar daño.<br>
+<b>(Criaturas con olfato/visión aguda tienen ventaja para detectarlas.)</b><br> 
+
+<h3>Cambia apariencia superficial</h3>
+
+<b>Alteraciones:</b>
+Cambia color de pelo/ojos, estatura (±10 cm), rasgos faciales menores.
+(No imita voces ni memorias.)<br>
+<b>Duración:</b> 1 hora (o hasta que te lastimen).<br>
+<b>Detección:</b> Superar CA del usuario, debe haber una sospecha previa con bases firmes (ej: sombras incorrectas).<br>
+
+<h3>Eco de Deseo</h3>
+
+<b>Implantar memoria falsa:</b> Debe ser creíble y corta (ej: “Me debes dinero”, “Viste a X robando”).<br>
+<b>Duración:</b> 2 horas (o hasta prueba física en contra).<br>
+<b>Resistencia:</b> Superar CA del usuario (aliados tienen ventaja).<br>
+<b>Usos:</b> 2 veces por día.<br>
+
+<h5>Habilidad única: “Máscara de Belleza”</h5>
+
+<b>Requisitos:</b> Debes haber visto al objetivo al menos 1 minuto.<br>
+<b>Efecto:</b> Te transformas en una copia visual perfecta de otra persona (voz incluida).<br>
+<b>Duración:</b> 30 minutos o hasta que:<br>
+Hagas daño directo.<br>
+Superar CA del usuario, debe haber una sospecha previa con bases firmes (pistas como gestos extraños).<br>
+<b>Usos:</b> 1 vez por día.
+</center>
+<button class="boton-volver" onclick="cerrarDetalleAfro()">← Volver</button>
+  </div>
+
+  <div id="detalle-Ares" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+      <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192065041895494/ChatGPT_Image_9_may_2026_11_19_54_p.m..png?ex=6a031cf4&is=6a01cb74&hm=767bb61997e4fa23e39833c71f2f15a7b6c732a7b40230d76baf2dedf0615cdd&=&format=webp&quality=lossless&width=724&height=1087"></img></center> 
+<center>
+<h1>RAMIFICACIÓN</h1>
+
+<h4>Berserker (Furia destructiva)</h4>
+
+<h3>Daño mejorado</h3>
+
+<b>Activación:</b> Cuando tu personaje está por debajo del 50% de sus PV, gana +2 al daño físico (cuerpo a cuerpo).<br>
+<b>Efecto visual:</b> Tus ojos brillan rojos, y las heridas sangran un líquido oscuro y humeante. <br>
+<b>Limitación:</b> No se acumula con otros bonos de daño (como armas encantadas).<br>
+
+<h3>Furia Sangrienta</h3>
+
+<b>Stack de Ira:</b> Cada ataque exitoso te da un stack de +1 al daño acumulable (hasta +3). <br>
+<b>Cadencia:</b> Si estás por debajo de 50 de PV, puedes hacer un ataque adicional por turno. <br>
+<b>Limitación:</b> Pierdes todos los stacks si te alejas del combate o pasas un turno sin atacar. <br>
+<h5>Habilidad única “Marca del Guerrero”</h5>
+<b>Efecto Principal:</b>
+El enemigo marcado recibe -2 a CA contra tus ataques físicos.<br>
+Tú recibes +2 de daño contra él, pero -1 de CA contra los demás.<br>
+<b>Duración:</b> Hasta que el marcado muera, huya o tú caigas.<br>
+<b>Usos:</b> 1 vez por combate<br>
+<b>Efecto Secundario:</b> Si matas al objetivo, curas 20 + D20 (satisfacción sangrienta). <br>
+
+<h4>General de Hierro (Liderazgo militar)</h4>
+
+<h3>Aliados de guerra</h3>
+
+<b>Radio:</b> 7 cuadros (ajustable según nivel/CA).<br>
+<b>Efecto:</b>
+Todos los aliados en el área ganan +1 a sus tiros de ataque.<br>
+Se acumula con otras habilidades de liderazgo.<br>
+<b>Limitación:</b> Solo funciona si estás consciente y en combate activo (no desde tierra o aturdido).<br>
+<b>Efecto adicional:</b> Enemigos intimidados pierden -1 a su próxima tirada de ataque/defensa.<br>
+<b>Usos:</b> Ilimitados en combate, pero requiere uso de turno (gritar, golpear el suelo, etc.). <br>
+
+<h3>Grito de Batalla:</h3>
+
+<b>Alcance:</b> Todos los aliados en 9 cuadros.<br>
+<b>Curación:</b>
+5 PV.
+Elimina efectos de sangrado o fatiga.<br>
+<b>Efecto secundario:</b> +1 en tirada de dados a aliados por 3 turnos (inmunidad a miedo básico).<br>
+<b>Requisito:</b> Debes estar herido (al menos 30 PV perdidos) para activarlo.<br>
+
+<h5>Habilidad única: “Ira Imparable”</h5>
+
+<b>Efectos:</b>
+Inmunidad a dolor/aturdimiento (puedes actuar incluso si deberías estar inconsciente).<br>
+Resistencia a efectos mentales (miedo, ilusiones, control).<br>
+Velocidad aumentada en +1.5x (+3 dado en tiradas que requieren velocidad).<br>
+<b>Duración:</b> 1 minuto (10 turnos en combate).</b><br>
+<b>Usos:</b> 1 vez por combate.<br>
+<b>Desventaja:</b>
+Al terminar, sufres 30 de daño por estrés físico.<br>
+No puedes distinguir aliados de enemigos en los últimos 2 turnos.<br></center>
+    <button class="boton-volver" onclick="cerrarDetalleAres()">← Volver</button>
+  </div>
+
+  <div id="detalle-atenea" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192064584581212/ChatGPT_Image_9_may_2026_11_25_14_p.m..png?ex=6a031cf4&is=6a01cb74&hm=9f5004ab0619a8c802018378f0c02a47365b62d9e40bbc3af2669ff7d5d15387&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center>
+<H6>RAMIFICACIÓN</H6>
+<h4>Estratega de Batalla (Tácticas militares)</h4>
+<h3>Prever movimientos enemigos</h3>
+
+<b>Ventaja en Defensa:</b> +2 de CA contra ataques de enemigos que hayas observado en tu turno (Usa un turno).<br>
+
+<b>Contraataque:</b>
+Si un enemigo falla un ataque contra ti, puedes usar tu reacción para un ataque básico. (Solo en combates)<br>
+
+<h3>Dar órdenes tácticas</h3>
+
+
+<b>Bonificador de Grupo:</b> Aliados en 7 cuadros ganan +1 a sus tiros de ataque o defensa (Se usa al inicio del turno).<br>
+<b>Reordenamiento:</b> Puedes intercambiar lugares con un aliado adyacente como acción extra.<br>
+
+<h5>Habilidad única “Golpe Calculado”:</h5>
+
+
+<b>Activación:</b> Declaras el uso de “Golpe Calculado” antes de tirar el dado.<br>
+<b>Efecto:</b><br>
+Ataque automáticamente crítico (doble daño).<br>
+Ignora resistencias/armaduras (porque impacta en el punto débil exacto).<br>
+<b>Usos:</b> 1 vez por combate.<br>
+<b>Efecto Adicional:</b> Si el enemigo sobrevive queda marcado (-1 a defensa contra ataques hasta tu próximo turno).<br>
+
+<h4>Artífice de Inventos (Creación de artefactos)</h4>
+
+<h3>Construye trampas improvisadas</h3>
+
+<b>Tiempo:</b> Montar una trampa básica (lazo, proyectil oculto) en 2 turnos. (O 3 minutos fuera de combate)<br>
+<b>Efectividad:</b><br>
+Trampas causan 20 + D20 (o efecto de inmovilización).<br>
+Superar CA para detectar/desactivar, debes tener sospechas previas con bases firmes (enemigos con poca percepción sufren desventaja).<br>
+<b>Materiales:</b> Necesitas al menos 3 objetos comunes (cuerda, clavos, rocas, etc.).
+
+<h3>Desmontaje Rápido</h3>
+
+<b>Acción rápida:</b> Desarmas un mecanismo (trampa, arma compleja, cerradura) en 1 turno o 10 segundos.<br>
+<b>Efecto:</b>
+Inutiliza el objeto o lo convierte en material útil para tus inventos.<br>
+DIFF 12 para desarmar artefactos mágicos (riesgo de explosión si fallas).<br>
+<b>Usos:</b> 2 veces por escena.<br>
+
+<h3>Memoria de Arquitectura</h3>
+
+<b>Detección pasiva:</b> 
+Identificas puntos débiles en estructuras (columnas clave, grietas ocultas).<br>
+Reconoces rutas alternativas (túneles, respiraderos, pasajes secretos).<br>
+<b>Aplicación en combate:</b><br>
++2 al daño contra estructuras/armaduras pesadas (golpes precisos).<br>
+Puedes predecir derrumbes o colapsos 1 turno antes de que ocurran.<br>
+
+<h5>Habilidad única: “Solución Ingeniosa” </h5>
+
+<b>Creación instantánea:</b> Inventas un objeto pequeño/no mágico (ej: cerbatana, palanca, señuelo).<br>
+<b>Usos:</b> 1 vez por escena (requiere materiales cercanos).<br>
+<b>Ejemplos:</b><br>
+“Red de Bolígrafos”: Atrapa un enemigo pequeño (DIFF 12 para liberarse).<br>
+“Fuego Griego Casero”: Quema durante 2 turnos (10 daño por fuego).<br>
+“Lockpick de Hueso”: Abre cerraduras simples con +2 a la tirada.<br>
+“Creación personal”: Puedes inventar cualquier objeto que quieras, siempre que tenga sentido. (El promotor determina su daño y/o utilidad).<br>
+<b>Límite:</b> El objeto se rompe después de 1 uso (a menos que sea reparado).<br></center>
+    <button class="boton-volver" onclick="cerrarDetalleAtenea()">← Volver</button>
+  </div>
+
+  <div id="detalle-apolo" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+     <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192064127406120/ChatGPT_Image_10_may_2026_05_43_35_p.m..png?ex=6a031cf4&is=6a01cb74&hm=5745e1557421a81846f4e56750b04c56db9c8b1118d277d499bed5ec88ec0d2d&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center>   <h6> RAMIFICACIÓN </h6>
+
+<h4> Arquero Solar (Precisión letal)</h4>
+
+<h3>Ojo Preciso</h3>
+
+<b>Bonificador permanente:</b> +2 a tiros de ataque con arcos, hondas o armas arrojadizas. (Durante toda la escena/combate).<br>
+<b>Efecto visual:</b> Las puntas de tus flechas brillan con un resplandor dorado al volar.<br>
+
+<h3>Flechas Ardientes</h3>
+
+<b>Activación:</b> Acción extra (1 vez por turno).<br>
+<b>Daño adicional:</b> +4 de daño por fuego.<br>
+<b>Efectos secundarios:</b><br>
+Quema objetos inflamables (cuerdas, telas, etc.).<br>
+Monstruos sensibles a la luz (vampiros, criaturas oscuras) sufren ventaja en el daño.<br>
+
+<h3>Puntería perfecta</h3>
+
+<b>(Rango de 21 bloques de diámetro)</b>
+<b>Ataques automáticos:</b> No necesitas tirar de acierto para impactar en objetivos estáticos o en movimiento predecible (ej: un gigante corriendo en línea recta).<br>
+<b>Tiempo:</b> Durante toda la escena/combate.<br>
+<b>Siempre daño mínimo garantizado:</b> Si el enemigo no esquiva activamente (con uso de movimiento, no requiere turno), aplicas el daño base del arma + 5 puntos de daño.<br>
+<b>Limitaciones:</b><br>
+No aplica contra enemigos con invisibilidad, teletransporte o esquiva sobrenatural.<br>
+Objetivos detrás de cobertura total aún requieren tirada.<br>
+
+<h5>Habilidad única: “Disco Solar”</h5>
+
+<b>Área:</b> Explosión de 7 cuadros de radio.<br>
+<b>Efectos:</b><br>
+<b>Ceguera temporal:</b> Enemigos fallan ataques por 2 turnos (DIFF 14 para reducir a 1 turno).<br>
+<b>Daño:</b> 20 + D20 PV.<br>
+<b>Beneficios aliados:</b> Elimina efectos de oscuridad mágica.<br>
+<b>Usos:</b> 1 vez por combate.<br>
+<H4>Sanador de Oráculos (Curación/profecías)</H4>
+
+<h3>Curación</h3>
+
+<b>Curación básica:</b> 30 PV<br>
+<b>Limitaciones:</b><br>
+No cura enfermedades/maldiciones (solo daño físico).<br>
+Requiere 1 minuto de concentración (no en combate, si realizas otra acción se cancela).<br>
+<b>Efecto visual:</b> La piel curada brilla levemente por unas horas.<br>
+
+<h3>Visión Futura</h3>
+
+<b>Activación:</b> 1 vez por escena (automático o voluntario).<br>
+<b>Qué ves:</b> 1 evento futuro concreto en los próximos 5 minutos (ej: “El techo colapsará”).<br>
+<b>Borrosidad:</b> No siempre es claro (el PROMOTOR puede dar pistas crípticas).<br>
+<b>Riesgo:</b> Si abusas, sufres migrañas (-1 a todas las tiradas por 1 hora).<br>
+
+<h3>Trasmitir enfermedades</h3>
+
+<b>Contacto necesario:</b> Toque piel con piel (1 acción).<br>
+<b>Efecto:</b><br>
+El objetivo sufre 5 de daño por envenenamiento.<br>
+DIFF 18 (del objetivo) para que el veneno no haga efecto.<br>
+<b>Usos:</b> 2 veces/día.<br>
+<b>Limitación:</b> No funciona en no-muertos, máquinas y criaturas/personajes inmunes al veneno.<br>
+
+<h5>Habilidad única: “Toque Sanador”:</h5>
+
+<b>Curación:</b>
+Cura toda la vida (en combate, 1 turno).<br>
+Elimina venenos básicos y sangrado.<br>
+<b>Costo:</b> Si la usas más de una vez por día, tiras en desventaja.<br></center>
+</center>
+    <button class="boton-volver" onclick="cerrarDetalleApolo()">← Volver</button>
+  </div>
+
+<div id="detalle-demeter" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192063540330607/ChatGPT_Image_10_may_2026_05_53_12_p.m..png?ex=6a031cf3&is=6a01cb73&hm=f5ee2dd8774bc99a4e88126e43f8db6028436e43d05f9dc881762ad317519a22&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center> <h6> RAMIFICACIÓN </h6>
+
+<h4> Guardián de la Cosecha (Control de plantas) </h4>
+
+<h3> Agricultura Veloz </h3>
+
+<b> Crecimiento acelerado:</b> 1 acción para hacer crecer plantas en un diámetro de 5 cuadros. <br>
+
+<b> Tipos de vegetación: </b><br>
+
+<b> Enredaderas:</b> Atrapan tobillos (DIFF 7 para liberarse).<br>
+<b> Flores venenosas:</b> 2 daño por turno si se inhalan.<br>
+<b> Árboles frutales:</b> Producen comida instantánea (Te cura 10 PV o a cada aliado, es necesario comer el fruto). <br>
+<b> Limitaciones:</b> Requiere tierra fértil o semillas (no funciona en cemento puro).<br>
+
+<h3>Comunión con la naturaleza</h3>
+
+<b> Hablantes:</b> Puedes comunicarte con ninfas, dríadas, sátiros y bestias naturales. (No con monstruos)<br>
+<b> Beneficios:</b><br>
+<b> Información:</b> Saber si un área está contaminada o maldita.<br>
+<b> Ayuda: </b> Espíritus menores pueden distraer enemigos o guiarte.<br>
+<b> Limitaciones:</b> Espíritus no obedecen órdenes (solo ayudan si les agradas).<br>
+
+<h3>Llamado De Las Raíces:</h3>
+
+<b>Área:</b> Todos en un radio de 5 cuadros (excepto aliados).<br>
+<b>Efecto:</b> Objetivos quedan inmovilizados (DIFF 14 para no ser atrapado).<br>
+<b>Daño:</b> 5 daño por turno.<br>
+<b>Duración:</b> 5 turnos o hasta que las raíces sean destruidas (10 PV).<br>
+<b>Usos:</b> 2 veces por día.<br>
+
+<h5>Habilidad única: “Muro de Espinas”</h5>
+
+<b>Efectos:</b> Crea una barrera de 5 cuadros de ancho.<br>
+<b>Daño:</b> 10 daño por contacto.<br>
+<b>Duración:</b> 5 turnos (10 minutos) o hasta que sea quemado/cortado.<br>
+<b>Usos:</b> 1 vez por combate.<br>
+<b>Vida:</b> 50 PV<br>
+<b>Materiales:</b> Necesitas semillas o plantas cercanas.<br>
+
+<h4>Sobreviviente (Resistencia/recursos)</h4>
+
+<h3>Recolector Natural</h3>
+
+<b>Autosuficiencia:</b><br>
+
+En 5 minutos de búsqueda, encuentras suficiente comida y agua para 5 personas por escena.<br>
+En entornos extremos (desierto, tundra), el tiempo aumenta a 10 minutos.<br>
+
+<b>Calidad:</b><br>
+Comida nutritiva pero básica (bayas, insectos, raíces), al comerlas recuperas 10 PV.<br>
+Agua purificada (a menos que la fuente esté envenenada mágicamente).<br>
+<b>Efecto adicional:</b> Puedes identificar plantas venenosas al instante.<br>
+
+<h3>Supervivencia</h3>
+
+<b>Bonificador permanente:</b> +2 a CA dentro de escenas (supervivencia, aguantar daño, resistir venenos).<br>
+<b>Efecto narrativo:</b><br>
+Puedes dormir en cualquier lugar sin penalizaciones.<br>
+Recuperas 20 PV al descansar en la naturaleza.<br>
+<b>Duración:</b> Lo que dure el evento.<br>
+
+<h5>Habilidad única: “Banquete de la Tierra”</h5>
+
+<b>Alimentación masiva:</b> Convierte hierbas/plantas no tóxicas en comida para 5 personas.<br>
+<b>Efectos:</b><br>
+Cura 50 PV por persona.<br>
+Elimina fatiga leve.<br>
+<b>Duración:</b> Los beneficios duran 12 horas.<br>
+<b>Usos:</b> 1 vez por día.<br>
+<b>Requisitos:</b> Necesitas algún material vegetal (incluso musgo o líquenes).<br>
+
+</center>
+    <button class="boton-volver" onclick="cerrarDetalleDemeter()">← Volver</button>
+  </div>
+
+  <div id="detalle-dioniso" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192062986813674/ChatGPT_Image_10_may_2026_05_57_11_p.m..png?ex=6a031cf3&is=6a01cb73&hm=c3f73f8ad841fa9e96cf5b954d1f4fbacd49ca295fbcb54a7050deb54c49d3d0&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center>
+<H6>RAMIFICACIóN</H6>
+
+<h4>Manipulador de la Locura (Alteración mental)</h4>
+
+<b>Induce euforia/pánico:</b><br>
+<b>Alcance:</b> 1 objetivo en 7 casillas (o varios si están intoxicados).<br>
+<b>Efectos:</b><br>
+<b>Euforia:</b>
+El objetivo no puede atacar y gasta su turno riendo/bailando.<br>
+DIFF 12 para resistir. (Por turno, no cuenta como tirada)<br>
+<b>Pánico:</b>
+El objetivo huye o se esconde por 3 turnos.<br>
+DIFF 12 para resistir. (Por turno, no cuenta como tirada)<br>
+<b>Usos:</b> 2 veces por día.<br>
+<b>Limitaciones:</b> No funciona en seres sin emociones (muertos vivientes, robots).<br>
+
+<h3>Danza De Las Sombras</h3>
+
+<b>Ilusiones:</b> Generas 2 copias de ti mismo que se mueven aleatoriamente. (DIFF 15 para golpear al usuario)<br>
+<b>Duración:</b> 3 turnos o hasta que una sea golpeada. (Desaparece la copia golpeada)<br>
+<b>Usos:</b> 1 vez por día.<br>
+
+<h3>Bendición Del Vino:</h3>
+
+<b>Curación:</b> 30 PV (pero el curado queda aturdido 1 turno).<br>
+<b>Usos:</b> 2 veces por día.<br>
+<b>Requisito:</b> Necesitas alcohol (cualquier tipo).<br>
+
+<h5>Habilidad única: “Éxtasis Frenético”</h5>
+
+<b>Alcance:</b> 2 enemigos en 9 cuadros.<br>
+<b>Efecto:</b>
+El objetivo ataca a alguien aleatorio (aliado, enemigo o sí mismo) por 2 turnos.<br>
+DIFF 15 para negar efecto (una vez por turno).<br>
+<b>Usos:</b> 1 vez por combate.<br>
+<b>Efecto visual:</b> Los ojos del objetivo brillan verdes o púrpuras.<br>
+
+<h4>Vinomante (Control de líquidos)</h4>
+
+<h3>Transforma agua en vino</h3>
+<b>Volumen:</b> Hasta 1 litro (acción menor).<br>
+<b>Calidad:</b><br>
+<b>Nivel básico:</b> Vino común (embriaga, pero no es excepcional).<br>
+<b>Concentración:</b> Puedes aumentar la graduación alcohólica, D20 para su aumento (DIFF 10, si fallas una de las tiradas el vino se estropea).<br>
+<b>Estados del aumento:</b><br>
+<b>Embriagamiento elevado:</b> El enemigo queda en un estado aturdido (tira con desventaja).<br>
+<b>Embriagamiento excesivo:</b> El enemigo queda en un estado incapacitado, se desmaya 2 turnos.<br>
+<b>Embriagamiento mortal:</b> El enemigo queda en un estado grave, recibe 30 de daño y 10 de daño los siguientes turnos. (hasta que acaben con él o muera).<br>
+<b>Limitaciones:</b> No funciona con otros líquidos (sangre, aceite, etc.).<br>
+El efecto dura 1 hora, luego vuelve a ser agua.<br>
+
+<h3>Elaboración Sagrada</h3>
+
+<b>Tipos de vino (elige 1 por preparación):</b><br>
+<b>Vino de Valor:</b> +2 dados por 1 hora. (No es acumulativo)<br>
+<b>Vino del Olvido:</b> Borra 1 hora de recuerdos (DIFF 15 para resistir).<br>
+<b>Vino de Verdad:</b> El bebedor no puede mentir por 10 minutos.<br>
+<b>Preparación:</b> 1 día de trabajo + materiales raros (ejem: flores de oro, agua bendita).<br>
+<b>Usos:</b> 3 frasco/semana off rol. (Subir a roleo y trama ligandolo a ficha)<br>
+
+<h3>Frutos sanadores</h3>
+
+<b>Cultivo rápido:</b> Haces crecer 1 racimo de 5 uvas, la creación tarda 5 minutos o 2 turnos (comestibles en 1 hora).<br>
+<b>Efectos:</b><br>
+<b>Curación:</b> 10 PV por uva.<br>
+<b>Antídoto:</b> Neutraliza venenos no mágicos.<br>
+<b>Limitaciones:</b> Requiere semillas o plantas vivas para empezar.<br>
+
+<h5>Habilidad única: “Neblina Embriagante”</h5>
+
+<b>Área:</b> Nube de 7 cuadros de diámetro (se expande 1 cuadro por turno con viento).<br>
+<b>Efectos:</b>
+<b>Aturdimiento:</b>
+Enemigos en el área tienen desventaja en ataques/habilidades.<br>
+DIFF 14 para evitarla.<br>
+<b>Daño:</b> 20 daño por turno. (No se puede evitar este daño)<br>
+<b>Duración:</b> 4 turnos o hasta que un viento fuerte la disipe.<br>
+<b>Usos:</b> 1 vez por combate.<br>
+
+</center>
+    <button class="boton-volver" onclick="cerrarDetalleDioniso()">← Volver</button>
+  </div>
+
+  <div id="detalle-hefesto" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192066379874334/ChatGPT_Image_10_may_2026_06_01_43_p.m..png?ex=6a031cf4&is=6a01cb74&hm=8cd672ec174928627d48a16ed80d78877fa1bec3451b9ee46982601b0a53b86e&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center>
+
+<h6>RAMIFICACIÓN</h6>
+
+<h4>Maestro Armero (Creación de armas)</h4>
+
+<h3>Forjador De Armas:</h3>
+
+<b>Bonificación permanente:</b> Cualquier arma que forjes (espadas, hachas, arcos) tiene +1 al daño base.<br>
+<b>Materiales necesarios:</b><br>
+Bronce celestial/hierro estigio para armas mágicas.<br>
+Metal normal para armas mortales (sin bonos contra monstruos).<br>
+<b>Tiempo:</b> 1 día de trabajo <b>por arma</b> (Subir a roleo y trama ligandolo a ficha).<br>
+
+<h3>Reparación Magistral</h3>
+
+<b>Reparación básica:</b> Arregla objetos comunes o mágicos (no artefactos divinos).<br>
+<b>Tiempo:</b> 10 minutos.<br>
+<b>Efecto adicional:</b> Objetos reparados por ti ganan más resistencia por 1 semana. (Si se va a romper el objeto, superar DIFF 10 para que no se rompa)<br>
+
+<h3>Toque De Estabilidad</h3>
+
+<b>Efectos:</b><br>
+<b>Detener deterioro:</b> Un objeto o estructura no sufre daños por 2 días.<br>
+<b>Congelar magia:</b> Neutraliza efectos mágicos en objetos por 10 minutos (DIFF 15 para artefactos poderosos).<br>
+<b>Usos:</b> 3 veces por día.<br>
+<b>Limitación:</b> No repara, solo preserva.<br>
+
+<h5>Habilidad única: “Forja Instantánea”</h5>
+
+<b>Materiales:</b>
+Necesitas metal crudo (o incluso minerales sin refinar).<br>
+Sin materiales, puedes usar 30 + D20 PV como sacrificio (el hierro surge de tu sangre).<br>
+<b>Resultado:</b>
+Arma temporal (10 de daño).<br>
+Dura todo un evento o combate.<br>
+<b>Usos:</b> 1 vez por día.<br>
+
+<h4>Constructor Mecánico (Robótica/autómatas)</h4>
+
+<h3>Maestro Autómata</h3>
+
+<b>Tipos de máquinas:</b><br>
+<b>Sirvientes mecánicos:</b> Cargar objetos, limpiar, cocinar (1 tarea programable).<br>
+<b>Animales de metal:</b> Perros guardianes, halcones de vigilancia (sin ataque real).<br>
+<b>Trampas móviles:</b> Ruedas con púas, brazos giratorios (D20 para definir daño).<br>
+<b>Tiempo:</b> Subir a roleo y trama ligandolo a ficha + materiales (chatarra, bronce celestial, etc.).<br>
+<b>Duración:</b> Funcionan 1 semana antes de necesitar mantenimiento.<br>
+
+<h3>Reparación De Combate</h3>
+
+<b>Acción rápida:</b> Reparas 1 aliado mecánico/constructo<br>
+<b>Efecto secundario:</b> El reparado gana +1 de daño extra por ataque recibido (hasta que se recalibre). <br>
+<b>Limitación:</b> No funciona en criaturas orgánicas o artefactos divinos.<br>
+<b>Usos:</b> 3 veces por día.<br>
+
+<h5>Habilidad única: “Defensa Automática”:</h5>
+
+<b>Coste:</b> 1 arma de distancia (arco, ballesta, pistola neumática).<br>
+<b>Daño:</b> El doble del daño base del arma sacrificada (ej: arco normal 6 de daño → torreta 12 de daño).<br>
+<b>Activación:</b> Dispara automáticamente cuando un enemigo entra en línea de visión (9 cuadros de diámetro).<br>
+<b>Usos:</b> 1 vez por combate.<br>
+
+</center>
+    <button class="boton-volver" onclick="cerrarDetalleHefesto()">← Volver</button>
+  </div>
+  <div id="detalle-hermes" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503192065951928362/ChatGPT_Image_10_may_2026_06_15_50_p.m..png?ex=6a031cf4&is=6a01cb74&hm=79e32558780b2653557c1c65545b58dcc480a6b69de37e70afb811d25682a2ce&=&format=webp&quality=lossless&width=724&height=1087"></img></center>
+<center>
+
+<h6>RAMIFICACIÓN</h6>
+
+<h4>Ladrón Divino (Sigilo/hurtos)</h4>
+
+<h3>Astucia De Ladrón</h3>
+
+<b>Bonificador permanente:</b> +3 a todas las pruebas de Sigilo (esconderse, moverse silenciosamente) y hurto (robar, hacer trampas).<br>
+<b>Duración:</b> Durante la escena<br>
+<b>Efecto narrativo:</b> NPCs sospechan menos de ti (pareces “inofensivo” por defecto).<br>
+
+<h3>Toque De Ladrón</h3>
+
+<b>Automaticidad:</b>
+Cerraduras comunes/normales se abren sin tirada.<br>
+Cerraduras mágicas requieren DIFF 12.<br>
+<b>Limitación:</b> No funciona en puertas divinas (ej: las del Olimpo).<br>
+
+<h3>Mano Veloz</h3>
+
+<b>Acción rápida:</b> Robas 1 objeto pequeño (monedas, dagas, llaves) de un enemigo en rango de ataque cuerpo a cuerpo.<br>
+<b>Sin tirada:</b> Automático contra objetivos distraídos (en combate, DIFF 12 si están alerta).<br>
+<b>Efecto adicional:</b>
+Si robas un arma, el enemigo pierde su próximo ataque.<br>
+Objetos robados brillan brevemente con un destello plateado.<br>
+<b>Limitación:</b> No funciona con objetos mágicamente atados o más grandes que tu mano.<br>
+
+<h5>Habilidad única: “Movimiento Fantasma”</h5>
+
+<b>Espacios imposibles:</b>
+Pasar por rendijas de 10 cm o más (como un gato).<br>
+<b>Inmunidad a atrapamientos:</b> Escapar de esposas, redes o abrazos de criaturas.<br>
+<b>Duración:</b> 3 segundos continuos (1 turno).<br>
+<b>Usos:</b> 2 veces por escena.<br>
+
+<h4>Embaucador Veloz (Manipulación)</h4>
+
+<h3>Maestro de las Mentiras</h3>
+
+<b>Bonificador permanente:</b> +3 a pruebas de Engaño y Persuasión.<br>
+<b>Duración:</b> Durante la escena<br>
+<b>Efecto narrativo:</b> NPCs tienden a darte más oportunidades para hablar (interrumpen menos).<br>
+
+<h3>Poliglota</h3>
+
+<b>Comprensión universal:</b> Puedes leer/escribir/hablar cualquier idioma mortal o divino.<br>
+<b>Limitación:</b> No incluye lenguajes mágicos (como el de los dragones ancestrales).<br>
+<b>Duración:</b> Hasta que pierda la concentración.<br>
+<b>Efecto secundario:</b> Tu acento cambia para imitar al interlocutor (inconscientemente).<br>
+
+<h3>Eco Engañoso</h3>
+
+<b>Ventriloquia perfecta:</b>
+Tu voz parece surgir de otro lugar (hasta 10 cuadros de distancia).<br>
+DIFF 15 para detectar el engaño.(No consume turno)<br>
+<b>Imitación de sonidos:</b> Replicas voces conocidas o sonidos ambientales (pasos, animales, alarmas).<br>
+<b>Precisión:</b> Familiares/aliados tienen ventaja para detectar la falsedad.<br>
+<b>Usos:</b> 3 veces por día (1 uso por ronda).<br>
+<b>Duración:</b> Efectos auditivos duran hasta 1 minuto o hasta que te interrumpan.<br>
+<b>Limitaciones:</b>
+No funciona en criaturas sordas o mecánicas.<br>
+Si fallas por 5 o menos en la DIFF, el efecto se vuelve contra ti (ej: tu voz se amplifica accidentalmente).<br>
+
+<h5>Habilidad única: “Palabras Rápidas”</h5>
+
+<b>Activación:</b> 1 acción (debe escucharte claramente).<br>
+<b>Efecto:</b> El NPC obedece una orden simple (ej: “¡Déjame pasar!”, “¡Arroja tu arma!”).<br>
+<b>Duración:</b> 1 minuto (o hasta que reciba daño).<br>
+<b>Resistencia:</b> DIFF 16 para negarse (enemigos fuertes/desconfiados tienen ventaja).
+<b>Usos:</b> 2 veces por día.
+
+</center>
+    <button class="boton-volver" onclick="cerrarDetalleHermes()">← Volver</button>
+  </div>
+    <div id="detalle-zeus" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503809410202468413/ChatGPT_Image_12_may_2026_02_51_44_a.m..png?ex=6a04b326&is=6a0361a6&hm=ead02312bc64e1f99636cb96f958c2b0a00b0e861f7eb614f69b17dd2e8d840d&"></img></center>
+    <button class="boton-volver" onclick="cerrarDetalleZeus()">← Volver</button>
+  </div>
+    <div id="detalle-poseidon" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://cdn.discordapp.com/attachments/1503189396159991809/1503810177454047464/ChatGPT_Image_12_may_2026_02_55_22_a.m..png?ex=6a04b3dd&is=6a03625d&hm=1e94761085079af9d6067a66965b4b67155b16c67b94127001b328238d8b88e3&"></img></center>
+    <button class="boton-volver" onclick="cerrarDetallePoseidon()">← Volver</button>
+  </div>
+    <div id="detalle-hades" class="pagina-detalle">
+    <center><h1>LINAJE</h1></center>
+    <center><img src="https://media.discordapp.net/attachments/1503189396159991809/1503810974732255242/ChatGPT_Image_12_may_2026_03_01_00_a.m..png?ex=6a04b49b&is=6a03631b&hm=e0c089ef4f420ccb0be5e4f8c4dd9a8d0455ede5206493cb66fa24de76819335&=&format=webp&quality=lossless&width=870&height=1087"></img></center>
+    <button class="boton-volver" onclick="cerrarDetalleHades()">← Volver</button>
+  </div>
+  <script>
+
+
+  function mostrarDetalleAfro() {
+    document.getElementById("detalle-afrodita").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleAfro() {
+    document.getElementById("detalle-afrodita").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+    function mostrarDetalleAres() {
+    document.getElementById("detalle-Ares").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleAres() {
+    document.getElementById("detalle-Ares").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+
+    function mostrarDetalleAtenea() {
+    document.getElementById("detalle-atenea").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleAtenea() {
+    document.getElementById("detalle-atenea").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+    function mostrarDetalleApolo() {
+    document.getElementById("detalle-apolo").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleApolo() {
+    document.getElementById("detalle-apolo").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+      function mostrarDetalleDemeter() {
+    document.getElementById("detalle-demeter").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleDemeter() {
+    document.getElementById("detalle-demeter").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+    function mostrarDetalleDioniso() {
+    document.getElementById("detalle-dioniso").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleDioniso() {
+    document.getElementById("detalle-dioniso").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+        function mostrarDetalleHefesto() {
+    document.getElementById("detalle-hefesto").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleHefesto() {
+    document.getElementById("detalle-hefesto").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+    function mostrarDetalleHermes() {
+    document.getElementById("detalle-hermes").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleHermes() {
+    document.getElementById("detalle-hermes").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+      function mostrarDetalleZeus() {
+    document.getElementById("detalle-zeus").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleZeus() {
+    document.getElementById("detalle-zeus").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+        function mostrarDetallePoseidon() {
+    document.getElementById("detalle-poseidon").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetallePoseidon() {
+    document.getElementById("detalle-poseidon").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+        function mostrarDetalleHades() {
+    document.getElementById("detalle-hades").style.display = "block";
+    // Opcional: oculta el scroll de la página de atrás
+    document.body.style.overflow = "hidden"; 
+  }
+
+  function cerrarDetalleHades() {
+    document.getElementById("detalle-hades").style.display = "none";
+    // Devuelve el scroll
+    document.body.style.overflow = "auto";
+  }
+</script>
+</body>
+</html>
